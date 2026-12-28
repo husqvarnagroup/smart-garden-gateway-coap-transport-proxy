@@ -29,6 +29,10 @@ pub struct Args {
     tcp_nodelay: bool,
 }
 
+fn parse_args(args: &[String]) -> Args {
+    Args::parse_from(args)
+}
+
 thread_local! {
     static SERVER_STATE: OnceCell<&'static ServerState> = const { OnceCell::new() };
 }
@@ -53,7 +57,7 @@ async fn handle_request(request: Request<SocketAddr>) -> Option<Response> {
 /// # Errors
 ///
 /// Will return `Err` if the server could not be started, e.g. when the port is already in use.
-pub async fn run(args: Args) -> Result<(), std::io::Error> {
+async fn run_proxy(args: Args) -> Result<(), std::io::Error> {
     let local = LocalSet::new();
     local
         .run_until(async move {
@@ -68,4 +72,30 @@ pub async fn run(args: Args) -> Result<(), std::io::Error> {
             server.run(handle_request).await
         })
         .await
+}
+
+/// We are parsing the command-line arguments here and not `in main()`. This will
+/// enable the possible future implementation of a multi-call binary with multiple
+/// of our Rust services.
+pub async fn run(args: &[String]) {
+    let args = parse_args(args);
+
+    gardenalog::init_tracing();
+    if let Err(error) = run_proxy(args).await {
+        tracing::error!(?error, "Error running server.");
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::parse_args;
+
+    #[test]
+    fn parse_args_reads_tcp_nodelay_switch() {
+        let args = parse_args(&[
+            "coap-transport-proxy".to_string(),
+            "--tcp-nodelay".to_string(),
+        ]);
+        assert!(args.tcp_nodelay);
+    }
 }

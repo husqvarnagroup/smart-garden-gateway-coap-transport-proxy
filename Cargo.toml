@@ -9,6 +9,14 @@ edition = "2021"
 repository = "https://dev.azure.com/HQV-Gardena/SG-Gateway/_git/sg-coap-transport-proxy"
 rust-version = "1.75.0"
 
+[lib]
+name = "coap_transport_proxy"
+path = "src/lib.rs"
+
+[[bin]]
+name = "coap-transport-proxy"
+path = "src/main.rs"
+
 [dependencies]
 clap = { version = "4", default-features = false, features = ["std", "derive"] }
 coap = "0.12"

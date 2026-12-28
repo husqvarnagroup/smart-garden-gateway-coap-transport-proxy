@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-use coap_transport_proxy::{run, Args};
+use coap_transport_proxy::run;
 use std::process::Command;
 use std::thread;
 
@@ -10,7 +10,7 @@ use std::thread;
 fn test_server() {
     thread::spawn(|| {
         let rt = tokio::runtime::Runtime::new().unwrap();
-        rt.block_on(run(Args::default()))
+        rt.block_on(run(&["coap-transport-proxy".to_string()]))
     });
 
     let status = Command::new("pytest")
