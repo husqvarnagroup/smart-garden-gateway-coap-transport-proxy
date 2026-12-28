@@ -18,6 +18,7 @@ name = "coap-transport-proxy"
 path = "src/main.rs"
 
 [dependencies]
+anyhow = { version = "1.0.105", default-features = false, features = ["std"] }
 clap = { version = "4", default-features = false, features = ["std", "derive"] }
 coap = "0.12"
 coap-client = { git = "https://github.com/husqvarnagroup/rust-coap-client.git", rev = "eb8dc5bb6012cf91e38d87efe033267e01f9d47d", default-features = false, features = ["backend-tokio"] }

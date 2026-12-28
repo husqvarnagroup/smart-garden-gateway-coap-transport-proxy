@@ -5,6 +5,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 use ::coap::Server as CoapServer;
+use anyhow::Context;
 use clap::Parser;
 use coap_client::{ClientOptions, TokioClient, Transport};
 use coap_lite::{CoapRequest as Request, CoapResponse as Response};
@@ -77,13 +78,18 @@ async fn run_proxy(args: Args) -> Result<(), std::io::Error> {
 /// We are parsing the command-line arguments here and not `in main()`. This will
 /// enable the possible future implementation of a multi-call binary with multiple
 /// of our Rust services.
-pub async fn run(args: &[String]) {
+pub async fn run(args: &[String]) -> anyhow::Result<()> {
     let args = parse_args(args);
 
     gardenalog::init_tracing();
-    if let Err(error) = run_proxy(args).await {
+
+    let result = run_proxy(args).await;
+
+    if let Err(error) = &result {
         tracing::error!(?error, "Error running server.");
     }
+
+    result.context("Error running server.")
 }
 
 #[cfg(test)]
