@@ -389,7 +389,7 @@ dependencies = [
 [[package]]
 name = "gardenalog"
 version = "0.1.1"
-source = "git+https://github.com/husqvarnagroup/smart-garden-gateway-crates.git#e588c0be5cb4ad02a5068919b816bdd12aaecec5"
+source = "git+https://github.com/husqvarnagroup/smart-garden-gateway-crates.git?branch=gardena%2Flw%2Frust-1.94.1#6890d84763a73fcbdb16a563b1274a1e00e19c82"
 dependencies = [
  "libc",
  "tracing",

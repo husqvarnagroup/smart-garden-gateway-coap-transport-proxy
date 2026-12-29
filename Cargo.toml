@@ -23,7 +23,7 @@ clap = { version = "4.6.10", default-features = false, features = ["std", "deriv
 coap = "0.12"
 coap-client = { git = "https://github.com/husqvarnagroup/rust-coap-client.git", rev = "eb8dc5bb6012cf91e38d87efe033267e01f9d47d", default-features = false, features = ["backend-tokio"] }
 coap-lite = { version = "0.9.1", default-features = false }
-gardenalog =  { git = "https://github.com/husqvarnagroup/smart-garden-gateway-crates.git" }
+gardenalog =  { git = "https://github.com/husqvarnagroup/smart-garden-gateway-crates.git", branch = "gardena/lw/rust-1.94.1" }
 hex = { version = "0.4.3", default-features = false, features = ["alloc"] }
 once_cell = { version = "1.21.4", default-features = false }
 openssl = "0.10.83"
