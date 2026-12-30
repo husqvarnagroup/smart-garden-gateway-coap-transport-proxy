@@ -4,15 +4,10 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-use clap::Parser;
-use coap_transport_proxy::{run, Args};
+use coap_transport_proxy::run;
 
 #[tokio::main(flavor = "current_thread")]
-async fn main() {
-    let args = Args::parse();
-
-    gardenalog::init_tracing();
-    if let Err(error) = run(args).await {
-        tracing::error!(?error, "Error running server.");
-    }
+async fn main() -> anyhow::Result<()> {
+    let args: Vec<String> = std::env::args().collect();
+    run(&args).await
 }
