@@ -4,6 +4,6 @@
 
 [toolchain]
 # compiler version used by currently used Yocto toolchain
-channel = "1.75.0"
+channel = "1.94.1"
 profile = "minimal"
 components = ["clippy", "rustfmt"]
